@@ -3,7 +3,7 @@
    Референс: форма входа LinkedIn
    ===================================================================== */
 
-/* --- Переменные темы (цвета LinkedIn) --- */
+/* --- Дизайн-токены (цвета LinkedIn) --- */
 :root {
   --color-brand: #0a66c2;
   --color-brand-hover: #00468d;
@@ -14,7 +14,7 @@
   --color-border: #dcdcdc;
   --color-border-focus: #0a66c2;
   --color-bg-card: #ffffff;
-  --color-bg-page: #f5f5f5;
+  --color-bg-page: #f5f5f7;
   --color-error: #d43838;
   --color-success: #2e8540;
   --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.12);
@@ -24,7 +24,7 @@
   --transition-base: 0.2s ease;
 }
 
-/* --- Сброс нативных стилей (селектор по тегу) --- */
+/* --- Сброс нативных стилей (селекторы по тегу) --- */
 html,
 body,
 h1,
@@ -41,7 +41,9 @@ label,
 form,
 fieldset,
 legend,
-hr {
+hr,
+select,
+option {
   margin: 0;
   padding: 0;
   border: 0;
@@ -62,6 +64,9 @@ html {
 body {
   background: var(--color-bg-page);
   color: var(--color-text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 a {
@@ -73,6 +78,7 @@ button {
   background: none;
   border: none;
   cursor: pointer;
+  font-family: inherit;
 }
 
 img,
@@ -82,7 +88,7 @@ svg {
   height: auto;
 }
 
-/* --- Утилиты доступности --- */
+/* --- Утилиты --- */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -90,53 +96,28 @@ svg {
   padding: 0;
   margin: -1px;
   overflow: hidden;
-/* --- Карточка формы (селектор по ID) --- */
-#login-card {
-  width: 100%;
-  max-width: 400px;
-  background: var(--color-bg-card);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
-  padding: 2.5rem 2rem;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-.card-header {
-  text-align: center;
-  margin-bottom: 2rem;
+.position-relative {
+  position: relative;
 }
 
-.card-title {
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: var(--color-text-main);
-  letter-spacing: -0.01em;
-}
-
-.card-subtitle {
-  margin-top: 0.5rem;
-  font-size: 0.9375rem;
-  color: var(--color-text-muted);
-}
-
-/* --- Соцкнопки (селектор по классу и модификаторам) --- */
-.social-block {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  margin-bottom: 1.75rem;
-}
-
+/* --- Соцкнопки: oval, с рамкой, на всю ширину --- */
 .social-btn {
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 0.75rem;
   width: 100%;
-  height: 48px;
+  height: 44px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-input);
   background: #ffffff;
   color: var(--color-text-main);
-  font-size: 0.9375rem;
+  font-size: 14px;
   font-weight: 600;
   transition: border-color var(--transition-base), background var(--transition-base),
     box-shadow var(--transition-base), transform var(--transition-base);
@@ -152,6 +133,10 @@ svg {
   outline-offset: 2px;
 }
 
+.social-btn:active {
+  transform: scale(0.98);
+}
+
 .social-btn--google {
   color: var(--color-text-main);
 }
@@ -159,27 +144,62 @@ svg {
 .social-btn--apple {
   color: #000000;
 }
-/* --- Поле ввода (селектор по классу + атрибуту) --- */
+
+.social-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.social-text {
+  font-weight: 600;
+}
+
+/* --- Разделитель "or" --- */
+.or-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 0.5rem 0;
+}
+
+.or-line {
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+
+/* --- Группа поля --- */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.field-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-main);
+}
+
+.field-wrapper {
+  position: relative;
+}
+
 .field-input {
   width: 100%;
-  height: 48px;
+  height: 44px;
   padding: 0 1rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-input);
   background: #ffffff;
   color: var(--color-text-main);
-  font-size: 1rem;
-  transition: border-color var(--transition-base), box-shadow var(--transition-base),
-    background var(--transition-base);
+  font-size: 14px;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
 }
 
 .field-input::placeholder {
   color: #a6a6a6;
-}
-
-/* Селектор по атрибуту: обязательные поля */
-.field-input[required] {
-  background-image: linear-gradient(to right, #f0f0f0 0%, #f0f0f0 100%);
 }
 
 .field-input:focus {
@@ -188,45 +208,39 @@ svg {
   box-shadow: 0 0 0 3px rgba(10, 102, 194, 0.15);
 }
 
-/* Псевдокласс :focus-visible */
 .field-input:focus-visible {
   outline: 3px solid var(--color-brand-focus);
   outline-offset: 2px;
 }
 
-/* Псевдокласс :invalid (после взаимодействия) */
 .field-input:invalid:not(:placeholder-shown) {
   border-color: var(--color-error);
 }
 
-/* Псевдокласс :valid */
 .field-input:valid:not(:placeholder-shown) {
   border-color: #6fb05f;
 }
 
-/* Обёртка пароля — точка привязки для кнопки Show/Hide */
-#password-wrapper {
-  position: relative;
-}
-
-/* --- Переключатель показа пароля (селектор по классу) --- */
+/* --- Кнопка Show внутри поля пароля (синяя, внутри инпута) --- */
 .toggle-password {
   position: absolute;
   right: 10px;
   top: 50%;
   transform: translateY(-50%);
-  width: 32px;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-text-light);
-  transition: color var(--transition-base);
-  padding: 0;
+  height: 24px;
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-brand);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  transition: color var(--transition-base), background var(--transition-base);
 }
 
 .toggle-password:hover {
-  color: var(--color-brand);
+  color: var(--color-brand-hover);
+  background: rgba(10, 102, 194, 0.1);
 }
 
 .toggle-password:focus-visible {
@@ -234,24 +248,29 @@ svg {
   border-radius: 4px;
 }
 
-.toggle-password .toggle-icon {
-  width: 20px;
-  height: 20px;
+.toggle-password:active {
+  transform: translateY(-50%) scale(0.95);
 }
 
-/* --- Чекбокс "Keep me logged in" (псевдокласс :checked) --- */
+.toggle-password[aria-pressed="true"] {
+  color: var(--color-brand-hover);
+}
+
+/* --- Чекбокс Keep me logged in (кастомный, синий) --- */
 .remember-block {
   display: flex;
-/* --- Забыли пароль --- */
-.forgot-block {
-  text-align: right;
-  margin-bottom: 1.5rem;
+  align-items: center;
+  gap: 0.5rem;
 }
 
+.remember-checkbox {
+  width: 18px;
+/* --- Forgot password? --- */
 .forgot-link {
-  font-size: 0.875rem;
+  font-size: 14px;
   color: var(--color-brand);
   font-weight: 600;
+  align-self: flex-end;
 }
 
 .forgot-link:hover {
@@ -264,19 +283,15 @@ svg {
   outline-offset: 2px;
 }
 
-/* --- Кнопка входа (селектор по классу + ID) --- */
-.submit-block {
-  margin-bottom: 1.25rem;
-}
-
-#submit-btn {
+/* --- Кнопка Sign in: большая синяя овала на всю ширину --- */
+.submit-btn {
   width: 100%;
-  height: 48px;
+  height: 44px;
   background: var(--color-brand);
   color: #ffffff;
   border: none;
   border-radius: var(--radius-btn);
-  font-size: 1rem;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -286,25 +301,25 @@ svg {
     box-shadow var(--transition-base), opacity var(--transition-base);
 }
 
-#submit-btn:hover:not(:disabled) {
+.submit-btn:hover:not(:disabled) {
   background: var(--color-brand-hover);
   box-shadow: 0 4px 12px rgba(10, 102, 194, 0.35);
 }
 
-#submit-btn:focus-visible:not(:disabled) {
+.submit-btn:focus-visible:not(:disabled) {
   outline: 3px solid var(--color-brand-focus);
   outline-offset: 2px;
 }
 
-#submit-btn:active:not(:disabled) {
+.submit-btn:active:not(:disabled) {
   transform: scale(0.98);
   background: var(--color-brand-active);
 }
 
-#submit-btn:disabled {
+.submit-btn:disabled {
   background: #b3d6f0;
   cursor: not-allowed;
-  opacity: 0.7;
+  opacity: 0.8;
 }
 
 .spinner {
@@ -328,10 +343,10 @@ svg {
 
 /* --- Сообщение формы --- */
 .form-message {
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.5rem;
   padding: 0.875rem 1rem;
   border-radius: var(--radius-input);
-  font-size: 0.875rem;
+  font-size: 14px;
   font-weight: 600;
   text-align: center;
   display: none;
@@ -352,6 +367,28 @@ svg {
 }
 
 /* --- Блок регистрации --- */
+.join-block {
+  text-align: center;
+  font-size: 14px;
+  color: var(--color-text-muted);
+  margin-top: 0.5rem;
+}
+
+.join-link {
+  color: var(--color-brand);
+  font-weight: 700;
+}
+
+.join-link:hover {
+  text-decoration: underline;
+}
+
+.join-link:focus-visible {
+  outline: 2px solid var(--color-brand-focus);
+  border-radius: 4px;
+  outline-offset: 2px;
+}
+
 /* --- Анимации @keyframes --- */
 @keyframes spin {
   to {
@@ -378,7 +415,7 @@ svg {
   animation: shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
 }
 
-/* --- Footer --- */
+/* --- Footer: внизу по центру в одну строку --- */
 .site-footer {
   background: #ffffff;
   border-top: 1px solid var(--color-border);
@@ -390,21 +427,34 @@ svg {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1rem;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.footer-logo {
+  width: 20px;
+  height: 20px;
 }
 
 .footer-copyright {
-  font-size: 0.8125rem;
-  color: var(--color-text-light);
+  font-size: 12px;
+  color: var(--color-text-main);
 }
 
 .footer-nav {
   display: flex;
-  gap: 1.5rem;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 .footer-link {
-  font-size: 0.8125rem;
+  font-size: 12px;
   color: var(--color-text-light);
 }
 
@@ -416,123 +466,97 @@ svg {
   margin-top: 0.5rem;
 }
 
-.lang-btn {
-  font-size: 0.8125rem;
+.lang-select {
+  font-size: 12px;
   color: var(--color-text-light);
   background: transparent;
   border: 1px solid transparent;
   border-radius: 12px;
   padding: 0.25rem 0.75rem;
-  transition: border-color var(--transition-base), color var(--transition-base);
+  cursor: pointer;
 }
 
-.lang-btn:hover {
+.lang-select:hover {
   border-color: var(--color-border);
-  color: var(--color-text-main);
 }
 
-.lang-btn:focus-visible {
+.lang-select:focus-visible {
   outline: 2px solid var(--color-brand-focus);
   border-radius: 4px;
 }
 
-/* --- Адаптив: планшеты (брейкпоинт 768 px) --- */
+/* --- Адаптив: планшеты (768 px) --- */
 @media (max-width: 768px) {
   .page-main {
     padding: 1.5rem 1rem;
   }
 
-  #login-card {
-    padding: 2rem 1.5rem;
+  .login-card {
+    padding: 20px 16px;
   }
 
   .card-title {
-    font-size: 1.5rem;
-  }
-
-  .header-nav {
-    gap: 1rem;
-  }
-
-  .header-link {
-    font-size: 0.875rem;
+    font-size: 20px;
   }
 }
 
-/* --- Адаптив: мобильные (брейкпоинт 480 px) --- */
+/* --- Адаптив: мобильные (480 px) --- */
 @media (max-width: 480px) {
   .page-main {
     padding: 1rem 0.75rem;
   }
 
-  #login-card {
+  .login-card {
     max-width: 100%;
-    padding: 1.5rem 1rem;
+    padding: 16px 12px;
     border-radius: 0;
     box-shadow: none;
   }
 
   .card-title {
-    font-size: 1.375rem;
-  }
-
-  .card-subtitle {
-    font-size: 0.875rem;
+    font-size: 20px;
   }
 
   .social-btn {
-    height: 44px;
-    font-size: 0.875rem;
+    height: 40px;
+    font-size: 13px;
   }
 
   .field-input {
-    height: 44px;
-    font-size: 0.9375rem;
+    height: 40px;
+    font-size: 13px;
   }
 
-  #submit-btn {
-    height: 44px;
-    font-size: 0.9375rem;
+  .submit-btn {
+    height: 40px;
+    font-size: 14px;
+  }
+
+  .footer-nav {
+    gap: 0.75rem;
   }
 
   .header-nav {
     display: none;
   }
 }
-.join-block {
-  text-align: center;
-  font-size: 0.875rem;
-  color: var(--color-text-muted);
-  margin-top: 1rem;
-}
 
-.join-link {
-  color: var(--color-brand);
-  font-weight: 700;
+/* --- Конфетти при успешном входе --- */
+.confetti {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  display: none;
 }
-
-.join-link:hover {
-  text-decoration: underline;
-}
-
-.join-link:focus-visible {
-  outline: 2px solid var(--color-brand-focus);
-  border-radius: 4px;
-  outline-offset: 2px;
-}
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 0.75rem;
-}
-
-.remember-checkbox {
-  width: 18px;
   height: 18px;
   accent-color: var(--color-brand);
   cursor: pointer;
 }
 
-/* Стиль чекбокса при выборе — псевдокласс :checked */
 .remember-checkbox:checked {
   background-color: var(--color-brand);
   border-color: var(--color-brand);
@@ -544,7 +568,7 @@ svg {
 }
 
 .remember-label {
-  font-size: 0.9375rem;
+  font-size: 14px;
   color: var(--color-text-main);
   cursor: pointer;
   user-select: none;
@@ -553,74 +577,15 @@ svg {
 .remember-label:hover {
   color: var(--color-brand);
 }
-
-.social-icon {
-  width: 20px;
-  height: 20px;
-  margin-right: 0.75rem;
-}
-
-.social-text {
-  font-weight: 600;
-}
-
-.social-divider {
-  border: none;
-  border-top: 1px solid var(--color-border);
-  margin: 0.5rem 0;
-}
-
-.social-or {
-  display: block;
-  text-align: center;
-  font-size: 0.8125rem;
+.or-text {
+  padding: 0 0.75rem;
+  font-size: 12px;
   color: var(--color-text-light);
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-}
-
-/* --- Группа поля (селектор по классу) --- */
-.field-group {
-  margin-bottom: 1.5rem;
-}
-
-.field-label {
-  display: block;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--color-text-main);
-  margin-bottom: 0.5rem;
-}
-
-.field-label .field-required {
-  color: var(--color-error);
-  margin-left: 0.25rem;
-}
-
-.field-hint {
-  display: block;
-  font-size: 0.75rem;
-  color: var(--color-text-light);
-  margin-top: 0.25rem;
-}
-
-.field-error {
-  font-size: 0.75rem;
-  color: var(--color-error);
-  margin-top: 0.5rem;
-  min-height: 1.1rem;
-}
-  clip: rect(0 0 0 0);
   white-space: nowrap;
-  border: 0;
 }
-
-.position-relative {
-  position: relative;
-}
-
-/* --- Общий контейнер (селектор по классу) --- */
 .container {
   width: 100%;
   max-width: 1200px;
@@ -628,7 +593,7 @@ svg {
   padding: 0 1rem;
 }
 
-/* --- Header (селектор по классу + тегу) --- */
+/* --- Header: чистый белый фон, только логотип слева --- */
 .site-header {
   background: #ffffff;
   border-bottom: 1px solid var(--color-border);
@@ -649,36 +614,67 @@ svg {
   align-items: center;
   gap: 0.5rem;
   color: var(--color-brand);
-  font-weight: 700;
-  font-size: 1.25rem;
+  text-decoration: none;
+  transition: transform var(--transition-base), filter var(--transition-base);
 }
 
-.logo svg {
+.logo:focus-visible {
+  outline: 3px solid var(--color-brand-focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.logo:active {
+  transform: scale(0.95);
+}
+
+.logo-icon {
   width: 32px;
   height: 32px;
 }
 
-.header-nav {
-  display: flex;
-  gap: 1.25rem;
-  align-items: center;
-}
-
-.header-link {
-  font-size: 0.9375rem;
-  color: var(--color-text-muted);
-}
-
-.header-link:hover {
-  color: var(--color-brand);
-}
-
-/* --- Main (тег) --- */
+/* --- Main: карточка по центру --- */
 .page-main {
-  min-height: calc(100vh - 64px - 160px);
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 2rem 1rem;
-  background: linear-gradient(180deg, #f0f4f8 0%, #ffffff 100%);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 392px;
+  background: var(--color-bg-card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 24px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.card-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.card-logo {
+  width: 28px;
+  height: 28px;
+}
+
+.card-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-text-main);
+  letter-spacing: -0.01em;
+}
+
+.card-subtitle {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  margin-bottom: 0.25rem;
 }
