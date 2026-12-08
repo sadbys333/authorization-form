@@ -41,22 +41,48 @@ function validateLogin(value) {
   return null;
 }
 
-/* --- Именованная функция: ошибка под полем --- */
+/* --- Именованная функция: валидация пароля + динамическая подсказка --- */
+function validatePassword(value) {
+  if (value.length === 0) {
+    return null;
+  }
+  let issues = [];
+  if (value.length < 6) {
+    issues.push(`Минимум 6 символов (осталось ещё ${6 - value.length})`);
+  }
+  if (!/[A-Za-z]/.test(value)) {
+    issues.push("Добавьте хотя бы одну букву");
+  }
+  if (!/\d/.test(value)) {
+    issues.push("Добавьте хотя бы одну цифру");
+  }
+  return issues.length > 0 ? issues.join(". ") : null;
+}
+
+/* --- Именованная функция: показать подсказку пароля --- */
+function showPasswordHint(value) {
+  if (value.length === 0) {
+    passwordHint.textContent = "Минимум 6 символов, хотя бы одна буква и одна цифра";
+    passwordHint.className = "password-hint password-hint--empty";
+    return;
+/* --- Именованная функция: показать ошибку под полем --- */
 function showFieldError(inputId, errorElement, message) {
   const input = document.getElementById(inputId);
   if (!input || !errorElement) return;
   input.setAttribute("aria-invalid", "true");
-  input.classList.add("shake");
+  input.classList.add("is-invalid", "shake");
+  input.classList.remove("is-valid");
   errorElement.textContent = message;
-  input.addEventListener(
-    "input",
-    () => {
-      input.classList.remove("shake");
-      errorElement.textContent = "";
-      input.setAttribute("aria-invalid", "false");
-    },
-    { once: true }
-  );
+}
+
+/* --- Именованная функция: убрать ошибку и пометить валидным --- */
+function clearFieldError(inputId, errorElement) {
+  const input = document.getElementById(inputId);
+  if (!input || !errorElement) return;
+  input.setAttribute("aria-invalid", "false");
+  input.classList.remove("is-invalid", "shake");
+  input.classList.add("is-valid");
+  errorElement.textContent = "";
 }
 
 /* --- Именованная функция: глобальное сообщение (тост) --- */
@@ -88,25 +114,70 @@ const togglePasswordVisibility = () => {
 
 togglePasswordBtn.addEventListener("click", togglePasswordVisibility);
 
-/* --- Стрелочная функция: проверить готовность формы --- */
-const checkFormReady = () => {
-  const loginValid = validateLogin(loginInput.value) === null;
-  const passwordValid = validatePassword(passwordInput.value) === null;
-  submitBtn.disabled = !(loginValid && passwordValid);
-};
-
-/* --- Обработчики ввода (без ошибок при загрузке) --- */
+/* --- Обработчики ввода email: только визуальная подсветка, без ошибок --- */
 loginInput.addEventListener("input", () => {
   hideFormMessage();
-  const error = validateLogin(loginInput.value);
-  if (error) {
-    showFieldError("login", loginError, error);
-  } else {
+  const value = loginInput.value.trim();
+  const error = validateLogin(value);
+  if (value.length === 0) {
+    loginInput.classList.remove("is-valid", "is-invalid");
     loginError.textContent = "";
     loginInput.setAttribute("aria-invalid", "false");
-    loginInput.classList.remove("shake");
+    return;
   }
-/* --- Обработчик отправки формы --- */
+  if (error === null) {
+    clearFieldError("login", loginError);
+  } else {
+    loginInput.classList.remove("is-valid");
+    loginError.textContent = "";
+    loginInput.setAttribute("aria-invalid", "false");
+  }
+});
+
+/* --- blur на email: показать ошибку если невалидно --- */
+loginInput.addEventListener("blur", () => {
+  const value = loginInput.value.trim();
+  if (value.length === 0) {
+    loginInput.classList.remove("is-valid", "is-invalid");
+    loginError.textContent = "";
+    loginInput.setAttribute("aria-invalid", "false");
+/* --- Обработчики ввода пароля: подсказка + ошибки --- */
+passwordInput.addEventListener("input", () => {
+  hideFormMessage();
+  const value = passwordInput.value;
+  showPasswordHint(value);
+  const error = validatePassword(value);
+  if (error) {
+    showFieldError("password", passwordError, error);
+  } else {
+    passwordError.textContent = "";
+    passwordInput.setAttribute("aria-invalid", "false");
+    passwordInput.classList.remove("shake");
+    if (value.length > 0) {
+      passwordInput.classList.add("is-valid");
+      passwordInput.classList.remove("is-invalid");
+    }
+  }
+});
+
+/* --- blur на пароль: finalizar статус --- */
+passwordInput.addEventListener("blur", () => {
+  const value = passwordInput.value;
+  if (value.length === 0) {
+    passwordInput.classList.remove("is-valid", "is-invalid");
+    passwordError.textContent = "";
+    passwordInput.setAttribute("aria-invalid", "false");
+    return;
+  }
+  const error = validatePassword(value);
+  if (error === null) {
+    clearFieldError("password", passwordError);
+  } else {
+    showFieldError("password", passwordError, error);
+  }
+});
+
+/* --- Обработчик отправки формы: кнопка всегда активна, при клике валидируем --- */
 form.addEventListener("submit", handleFormSubmit);
 
 /* --- Именованная функция: обработка отправки --- */
@@ -119,6 +190,7 @@ async function handleFormSubmit(event) {
 
   const loginErrorMsg = validateLogin(loginValue);
   const passwordErrorMsg = validatePassword(passwordValue);
+
   if (loginErrorMsg || passwordErrorMsg) {
     if (loginErrorMsg) showFieldError("login", loginError, loginErrorMsg);
     if (passwordErrorMsg) showFieldError("password", passwordError, passwordErrorMsg);
@@ -144,9 +216,10 @@ async function handleFormSubmit(event) {
     setTimeout(() => {
       form.reset();
       hideFormMessage();
-      submitBtn.disabled = true;
       btnText.textContent = "Sign in";
       spinner.style.opacity = "0";
+      loginInput.classList.remove("is-valid", "is-invalid");
+      passwordInput.classList.remove("is-valid", "is-invalid");
       passwordHint.textContent = "Минимум 6 символов, хотя бы одна буква и одна цифра";
       passwordHint.className = "password-hint password-hint--empty";
     }, 2000);
@@ -168,7 +241,7 @@ function setLoading(isLoading) {
   } else {
     btnText.textContent = "Sign in";
     spinner.style.opacity = "0";
-    checkFormReady();
+    submitBtn.disabled = false;
   }
 }
 
@@ -228,10 +301,10 @@ function restoreSavedData() {
   const savedRemember = sessionStorage.getItem(STORAGE_REMEMBER_KEY) === "true";
   if (savedLogin) {
     loginInput.value = savedLogin;
+    loginInput.classList.add("is-valid");
   }
   rememberCheckbox.checked = savedRemember;
   /* Не показываем ошибки при загрузке — форма чистая */
-  checkFormReady();
 }
 
 window.addEventListener("DOMContentLoaded", restoreSavedData);
@@ -260,47 +333,15 @@ logo.addEventListener("click", (event) => {
     runConfetti();
   }
 });
-  checkFormReady();
-});
-
-passwordInput.addEventListener("input", () => {
-  hideFormMessage();
-  const value = passwordInput.value;
-  showPasswordHint(value);
-  const error = validatePassword(value);
-  if (error) {
-    showFieldError("password", passwordError, error);
-  } else {
-    passwordError.textContent = "";
-    passwordInput.setAttribute("aria-invalid", "false");
-    passwordInput.classList.remove("shake");
-  }
-  checkFormReady();
-});
-/* --- Именованная функция: валидация пароля + динамическая подсказка --- */
-function validatePassword(value) {
-  if (value.length === 0) {
-    return null;
-  }
-  let issues = [];
-  if (value.length < 6) {
-    issues.push(`Минимум 6 символов (осталось ещё ${6 - value.length})`);
-  }
-  if (!/[A-Za-z]/.test(value)) {
-    issues.push("Добавьте хотя бы одну букву");
-  }
-  if (!/\d/.test(value)) {
-    issues.push("Добавьте хотя бы одну цифру");
-  }
-  return issues.length > 0 ? issues.join(". ") : null;
-}
-
-/* --- Именованная функция: показать подсказку пароля --- */
-function showPasswordHint(value) {
-  if (value.length === 0) {
-    passwordHint.textContent = "Минимум 6 символов, хотя бы одна буква и одна цифра";
-    passwordHint.className = "password-hint password-hint--empty";
     return;
+  }
+  const error = validateLogin(value);
+  if (error === null) {
+    clearFieldError("login", loginError);
+  } else {
+    showFieldError("login", loginError, error);
+  }
+});
   }
   let issues = [];
   if (value.length < 6) {
