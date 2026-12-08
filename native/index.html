@@ -9,10 +9,11 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="/" class="logo" id="logo" aria-label="LinkedIn" title="LinkedIn">
+      <a href="#" class="logo" id="logo" aria-label="LinkedIn" title="LinkedIn">
+        <span class="logo-word">Linked</span>
         <svg class="logo-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <rect width="24" height="24" rx="4" fill="#0A66C2" />
-          <path d="M6.5 15.5a1 1 0 0 1-1-1v-6a1 1 0 1 1 2 0v6a1 1 0 0 1-1 1" fill="#fff" />
+          <text x="12" y="16" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Arial,sans-serif">in</text>
         </svg>
       </a>
     </div>
@@ -20,12 +21,6 @@
 
   <main class="page-main">
     <div class="login-card">
-      <div class="card-brand">
-        <svg class="card-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <rect width="24" height="24" rx="4" fill="#0A66C2" />
-          <path d="M6.5 15.5a1 1 0 0 1-1-1v-6a1 1 0 1 1 2 0v6a1 1 0 0 1-1 1" fill="#fff" />
-        </svg>
-      </div>
       <h1 class="card-title">Sign in</h1>
       <p class="card-subtitle">Stay updated on your professional world</p>
 
@@ -61,6 +56,7 @@
             <input type="password" id="password" name="password" autocomplete="current-password" placeholder="Password" class="field-input" required minlength="6" />
             <button type="button" id="toggle-password" class="toggle-password" aria-label="Show password" aria-controls="password" aria-pressed="false">Show</button>
           </div>
+          <p id="password-hint" class="password-hint" aria-live="polite"></p>
           <p id="password-error" class="field-error" role="alert" aria-live="assertive"></p>
         </div>
 
@@ -90,7 +86,7 @@
       <div class="footer-brand">
         <svg class="footer-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <rect width="24" height="24" rx="4" fill="#0A66C2" />
-          <path d="M6.5 15.5a1 1 0 0 1-1-1v-6a1 1 0 1 1 2 0v6a1 1 0 0 1-1 1" fill="#fff" />
+          <text x="12" y="16" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Arial,sans-serif">in</text>
         </svg>
         <span class="footer-copyright">© 2025 LinkedIn</span>
       </div>

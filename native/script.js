@@ -21,6 +21,7 @@ const spinner = document.querySelector(".spinner");
 const formMessage = document.getElementById("form-message");
 const loginError = document.getElementById("login-error");
 const passwordError = document.getElementById("password-error");
+const passwordHint = document.getElementById("password-hint");
 const togglePasswordBtn = document.getElementById("toggle-password");
 const googleBtn = document.getElementById("btn-google");
 const appleBtn = document.getElementById("btn-apple");
@@ -30,23 +31,12 @@ const confettiEl = document.getElementById("confetti");
 function validateLogin(value) {
   const trimmed = value.trim();
   if (trimmed.length === 0) {
-    return "Введите email или номер телефона";
+    return null;
   }
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  const phoneRegex = /^\+?[\d\s\-()]{7,}$/;
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const phoneRegex = /^\+?\d[\d\s()-]{8,14}\d$/;
   if (!emailRegex.test(trimmed) && !phoneRegex.test(trimmed)) {
-    return "Введите корректный email или номер телефона";
-  }
-  return null;
-}
-
-/* --- Именованная функция: валидация пароля --- */
-function validatePassword(value) {
-  if (value.length === 0) {
-    return "Введите пароль";
-  }
-  if (value.length < 6) {
-    return "Пароль должен содержать не менее 6 символов";
+    return "Введите корректный email (с @ и доменом) или номер телефона";
   }
   return null;
 }
@@ -69,7 +59,7 @@ function showFieldError(inputId, errorElement, message) {
   );
 }
 
-/* --- Именованная функция: глобальное сообщение --- */
+/* --- Именованная функция: глобальное сообщение (тост) --- */
 function showFormMessage(message, type) {
   formMessage.textContent = message;
   formMessage.className = "form-message";
@@ -84,7 +74,38 @@ function showFormMessage(message, type) {
 /* --- Именованная функция: скрыть сообщение --- */
 function hideFormMessage() {
   formMessage.style.display = "none";
+  formMessage.textContent = "";
+  formMessage.className = "form-message";
+}
 
+/* --- Стрелочная функция: переключить видимость пароля --- */
+const togglePasswordVisibility = () => {
+  const isPassword = passwordInput.type === "password";
+  passwordInput.type = isPassword ? "text" : "password";
+  togglePasswordBtn.setAttribute("aria-pressed", String(!isPassword));
+  togglePasswordBtn.textContent = isPassword ? "Hide" : "Show";
+};
+
+togglePasswordBtn.addEventListener("click", togglePasswordVisibility);
+
+/* --- Стрелочная функция: проверить готовность формы --- */
+const checkFormReady = () => {
+  const loginValid = validateLogin(loginInput.value) === null;
+  const passwordValid = validatePassword(passwordInput.value) === null;
+  submitBtn.disabled = !(loginValid && passwordValid);
+};
+
+/* --- Обработчики ввода (без ошибок при загрузке) --- */
+loginInput.addEventListener("input", () => {
+  hideFormMessage();
+  const error = validateLogin(loginInput.value);
+  if (error) {
+    showFieldError("login", loginError, error);
+  } else {
+    loginError.textContent = "";
+    loginInput.setAttribute("aria-invalid", "false");
+    loginInput.classList.remove("shake");
+  }
 /* --- Обработчик отправки формы --- */
 form.addEventListener("submit", handleFormSubmit);
 
@@ -126,6 +147,8 @@ async function handleFormSubmit(event) {
       submitBtn.disabled = true;
       btnText.textContent = "Sign in";
       spinner.style.opacity = "0";
+      passwordHint.textContent = "Минимум 6 символов, хотя бы одна буква и одна цифра";
+      passwordHint.className = "password-hint password-hint--empty";
     }, 2000);
   } else {
     showFormMessage("Неверный email/телефон или пароль", "error");
@@ -199,7 +222,7 @@ function runConfetti() {
   animate();
 }
 
-/* --- Сохранение данных при загрузке --- */
+/* --- Сохранение данных при загрузке (форма чистая, без ошибок) --- */
 function restoreSavedData() {
   const savedLogin = localStorage.getItem(STORAGE_LOGIN_KEY);
   const savedRemember = sessionStorage.getItem(STORAGE_REMEMBER_KEY) === "true";
@@ -207,6 +230,7 @@ function restoreSavedData() {
     loginInput.value = savedLogin;
   }
   rememberCheckbox.checked = savedRemember;
+  /* Не показываем ошибки при загрузке — форма чистая */
   checkFormReady();
 }
 
@@ -221,9 +245,10 @@ appleBtn.addEventListener("click", () => {
   showFormMessage("Вход через Apple скоро будет доступен", "error");
 });
 
-/* --- Пасхалка на логотип LinkedIn (доп. баллы) --- */
+/* --- Пасхалка на логотип LinkedIn: preventDefault + тост + конфетти --- */
 let logoClicks = 0;
-logo.addEventListener("click", () => {
+logo.addEventListener("click", (event) => {
+  event.preventDefault();
   logoClicks++;
   if (logoClicks >= 5) {
     logoClicks = 0;
@@ -232,46 +257,17 @@ logo.addEventListener("click", () => {
       logo.style.filter = "";
     }, 1500);
     showFormMessage("Пасхалка: логотип оживил на миг!", "success");
+    runConfetti();
   }
 });
-  formMessage.textContent = "";
-  formMessage.className = "form-message";
-}
-
-/* --- Стрелочная функция: переключить видимость пароля --- */
-const togglePasswordVisibility = () => {
-  const isPassword = passwordInput.type === "password";
-  passwordInput.type = isPassword ? "text" : "password";
-  togglePasswordBtn.setAttribute("aria-pressed", String(!isPassword));
-  togglePasswordBtn.textContent = isPassword ? "Hide" : "Show";
-};
-
-togglePasswordBtn.addEventListener("click", togglePasswordVisibility);
-
-/* --- Стрелочная функция: проверить готовность формы --- */
-const checkFormReady = () => {
-  const loginValid = validateLogin(loginInput.value) === null;
-  const passwordValid = validatePassword(passwordInput.value) === null;
-  submitBtn.disabled = !(loginValid && passwordValid);
-};
-
-/* --- Обработчики ввода --- */
-loginInput.addEventListener("input", () => {
-  hideFormMessage();
-  const error = validateLogin(loginInput.value);
-  if (error) {
-    showFieldError("login", loginError, error);
-  } else {
-    loginError.textContent = "";
-    loginInput.setAttribute("aria-invalid", "false");
-    loginInput.classList.remove("shake");
-  }
   checkFormReady();
 });
 
 passwordInput.addEventListener("input", () => {
   hideFormMessage();
-  const error = validatePassword(passwordInput.value);
+  const value = passwordInput.value;
+  showPasswordHint(value);
+  const error = validatePassword(value);
   if (error) {
     showFieldError("password", passwordError, error);
   } else {
@@ -281,3 +277,46 @@ passwordInput.addEventListener("input", () => {
   }
   checkFormReady();
 });
+/* --- Именованная функция: валидация пароля + динамическая подсказка --- */
+function validatePassword(value) {
+  if (value.length === 0) {
+    return null;
+  }
+  let issues = [];
+  if (value.length < 6) {
+    issues.push(`Минимум 6 символов (осталось ещё ${6 - value.length})`);
+  }
+  if (!/[A-Za-z]/.test(value)) {
+    issues.push("Добавьте хотя бы одну букву");
+  }
+  if (!/\d/.test(value)) {
+    issues.push("Добавьте хотя бы одну цифру");
+  }
+  return issues.length > 0 ? issues.join(". ") : null;
+}
+
+/* --- Именованная функция: показать подсказку пароля --- */
+function showPasswordHint(value) {
+  if (value.length === 0) {
+    passwordHint.textContent = "Минимум 6 символов, хотя бы одна буква и одна цифра";
+    passwordHint.className = "password-hint password-hint--empty";
+    return;
+  }
+  let issues = [];
+  if (value.length < 6) {
+    issues.push(`Минимум 6 символов (осталось ещё ${6 - value.length})`);
+  }
+  if (!/[A-Za-z]/.test(value)) {
+    issues.push("Добавьте хотя бы одну букву");
+  }
+  if (!/\d/.test(value)) {
+    issues.push("Добавьте хотя бы одну цифру");
+  }
+  if (issues.length > 0) {
+    passwordHint.textContent = issues.join(". ");
+    passwordHint.className = "password-hint password-hint--partial";
+  } else {
+    passwordHint.textContent = "Пароль надёжный";
+    passwordHint.className = "password-hint password-hint--valid";
+  }
+}
