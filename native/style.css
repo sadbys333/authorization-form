@@ -687,3 +687,72 @@ svg {
   color: var(--color-text-muted);
   margin-bottom: 0.25rem;
 }
+
+/* --- Toast-контейнер (правый верхний угол) --- */
+.toast-container {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  z-index: 10000;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1.25rem;
+  border-radius: var(--radius-input);
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  min-width: 260px;
+  max-width: 400px;
+  animation: toastIn 0.3s ease forwards, toastOut 0.3s ease 2.7s forwards;
+  pointer-events: auto;
+}
+
+.toast--error {
+  background: var(--color-error);
+  border: 1px solid #b02a2a;
+}
+
+.toast--success {
+  background: var(--color-success);
+  border: 1px solid #5a9e6a;
+}
+
+.toast-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toast-message {
+  flex: 1;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes toastOut {
+  to {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}

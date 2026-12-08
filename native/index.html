@@ -7,6 +7,8 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- Toast-контейнер для всплывающих уведомлений -->
+  <div id="toast-container" class="toast-container" role="status" aria-live="polite"></div>
   <header class="site-header">
     <div class="container header-inner">
       <a href="#" class="logo" id="logo" aria-label="LinkedIn" title="LinkedIn">
@@ -108,6 +110,6 @@
   </footer>
 
   <div id="confetti" class="confetti" aria-hidden="true"></div>
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>

@@ -26,6 +26,7 @@ const togglePasswordBtn = document.getElementById("toggle-password");
 const googleBtn = document.getElementById("btn-google");
 const appleBtn = document.getElementById("btn-apple");
 const confettiEl = document.getElementById("confetti");
+const toastContainer = document.getElementById("toast-container");
 
 /* --- Именованная функция: валидация email/телефона --- */
 function validateLogin(value) {
@@ -59,12 +60,6 @@ function validatePassword(value) {
   return issues.length > 0 ? issues.join(". ") : null;
 }
 
-/* --- Именованная функция: показать подсказку пароля --- */
-function showPasswordHint(value) {
-  if (value.length === 0) {
-    passwordHint.textContent = "Минимум 6 символов, хотя бы одна буква и одна цифра";
-    passwordHint.className = "password-hint password-hint--empty";
-    return;
 /* --- Именованная функция: показать ошибку под полем --- */
 function showFieldError(inputId, errorElement, message) {
   const input = document.getElementById(inputId);
@@ -85,7 +80,65 @@ function clearFieldError(inputId, errorElement) {
   errorElement.textContent = "";
 }
 
-/* --- Именованная функция: глобальное сообщение (тост) --- */
+/* --- Именованная функция: показать toast-уведомление --- */
+function showToast(message, type) {
+  if (!toastContainer) return;
+  const toast = document.createElement("div");
+  toast.className = `toast toast--${type}`;
+  toast.setAttribute("role", "alert");
+  toast.setAttribute("aria-live", "polite");
+
+  const icon = document.createElement("div");
+  icon.className = "toast-icon";
+  if (type === "error") {
+    icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>';
+  } else if (type === "success") {
+    icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>';
+  } else {
+    icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v4m0-4h.01"/></svg>';
+  }
+
+  const msg = document.createElement("div");
+  msg.className = "toast-message";
+  msg.textContent = message;
+
+  toast.appendChild(icon);
+  toast.appendChild(msg);
+  toastContainer.appendChild(toast);
+
+  setTimeout(() => {
+    toast.style.animation = "toastOut 0.3s ease forwards";
+    setTimeout(() => toast.remove(), 300);
+  }, 2700);
+}
+
+/* --- Именованная функция: показать подсказку пароля --- */
+function showPasswordHint(value) {
+  if (value.length === 0) {
+    passwordHint.textContent = "Минимум 6 символов, хотя бы одна буква и одна цифра";
+    passwordHint.className = "password-hint password-hint--empty";
+    return;
+  }
+  let issues = [];
+  if (value.length < 6) {
+    issues.push(`Минимум 6 символов (осталось ещё ${6 - value.length})`);
+  }
+  if (!/[A-Za-z]/.test(value)) {
+    issues.push("Добавьте хотя бы одну букву");
+  }
+  if (!/\d/.test(value)) {
+    issues.push("Добавьте хотя бы одну цифру");
+  }
+  if (issues.length > 0) {
+    passwordHint.textContent = issues.join(". ");
+    passwordHint.className = "password-hint password-hint--partial";
+  } else {
+    passwordHint.textContent = "Пароль надёжный";
+    passwordHint.className = "password-hint password-hint--valid";
+  }
+}
+
+/* --- Именованная функция: глобальное сообщение (тост + плашка внутри формы) --- */
 function showFormMessage(message, type) {
   formMessage.textContent = message;
   formMessage.className = "form-message";
@@ -95,6 +148,7 @@ function showFormMessage(message, type) {
     formMessage.classList.add("form-message--error");
   }
   formMessage.style.display = "block";
+  showToast(message, type);
 }
 
 /* --- Именованная функция: скрыть сообщение --- */
@@ -141,6 +195,16 @@ loginInput.addEventListener("blur", () => {
     loginInput.classList.remove("is-valid", "is-invalid");
     loginError.textContent = "";
     loginInput.setAttribute("aria-invalid", "false");
+    return;
+  }
+  const error = validateLogin(value);
+  if (error === null) {
+    clearFieldError("login", loginError);
+  } else {
+    showFieldError("login", loginError, error);
+  }
+});
+
 /* --- Обработчики ввода пароля: подсказка + ошибки --- */
 passwordInput.addEventListener("input", () => {
   hideFormMessage();
@@ -333,31 +397,3 @@ logo.addEventListener("click", (event) => {
     runConfetti();
   }
 });
-    return;
-  }
-  const error = validateLogin(value);
-  if (error === null) {
-    clearFieldError("login", loginError);
-  } else {
-    showFieldError("login", loginError, error);
-  }
-});
-  }
-  let issues = [];
-  if (value.length < 6) {
-    issues.push(`Минимум 6 символов (осталось ещё ${6 - value.length})`);
-  }
-  if (!/[A-Za-z]/.test(value)) {
-    issues.push("Добавьте хотя бы одну букву");
-  }
-  if (!/\d/.test(value)) {
-    issues.push("Добавьте хотя бы одну цифру");
-  }
-  if (issues.length > 0) {
-    passwordHint.textContent = issues.join(". ");
-    passwordHint.className = "password-hint password-hint--partial";
-  } else {
-    passwordHint.textContent = "Пароль надёжный";
-    passwordHint.className = "password-hint password-hint--valid";
-  }
-}
