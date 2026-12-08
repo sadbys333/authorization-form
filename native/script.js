@@ -5,7 +5,7 @@
 
 /* --- Константы: захардкоженная верная пара --- */
 const VALID_EMAIL = "admin@test.com";
-const VALID_PASSWORD = "123456";
+const VALID_PASSWORD = "Admin123";
 const STORAGE_LOGIN_KEY = "auth_login";
 const STORAGE_REMEMBER_KEY = "auth_remember";
 
