@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" />
+  <title>Sign in | Authorization Form</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="Главная страница">
+        <span class="visually-hidden">Authorization Form</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect width="24" height="24" rx="4" fill="#0A66C2" />
+          <path d="M6.5 15.5a1 1 0 0 1-1-1v-6a1 1 0 1 1 2 0v6a1 1 0 0 1-1 1" fill="#fff" />
+        </svg>
+      </a>
+      <nav class="header-nav">
+        <a href="#" class="header-link">Помощь</a>
+        <a href="#" class="header-link">Регистрация</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main" id="main-content">
+    <div class="login-card" id="login-card">
+      <div class="card-header">
+        <h1 class="card-title">Вход</h1>
+        <p class="card-subtitle">Продолжите работу с профессиональным профилем</p>
+      </div>
+
+      <form id="login-form" novalidate>
+        <div class="social-block">
+          <button type="button" class="social-btn social-btn--google" id="btn-google">
+            <span class="visually-hidden">Войти через Google</span>
+            <img src="https://www.google.com/favicon.ico" alt="" class="social-icon" aria-hidden="true" />
+            <span class="social-text">Google</span>
+          </button>
+          <button type="button" class="social-btn social-btn--apple" id="btn-apple">
+            <span class="visually-hidden">Войти через Apple</span>
+            <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="#000" d="M12 2C6.48 2 2 6.48 2 12c0 1.26.24 2.47.69 3.56C2.74 16.36 2 17.77 2 19c0 2.21 1.79 4 4 4h1c2.21 0 4-1.79 4-4 0-1.23-.74-2.64-1.69-3.44C13.76 14.47 14 13.26 14 12c0-5.52-4.48-10-10-10z" />
+            </svg>
+            <span class="social-text">Apple</span>
+          </button>
+          <hr class="social-divider" aria-hidden="true" />
+          <span class="social-or">или</span>
+        </div>
+
+        <div class="field-group">
+          <label for="login" class="field-label" id="login-label">
+            Email или телефон
+            <span class="field-required" aria-hidden="true">*</span>
+          </label>
+          <div class="field-wrapper" id="login-wrapper">
+            <input
+              type="text"
+              id="login"
+              name="login"
+              autocomplete="username"
+              inputmode="email"
+              aria-labelledby="login-label login-hint"
+              aria-describedby="login-error"
+              aria-invalid="false"
+              class="field-input"
+              placeholder="example@mail.com"
+              required
+            />
+            <span id="login-hint" class="field-hint" aria-live="polite">Введите email или номер телефона</span>
+          </div>
+          <p id="login-error" class="field-error" role="alert" aria-live="assertive"></p>
+        </div>
+
+        <div class="field-group">
+          <label for="password" class="field-label" id="password-label">
+            Пароль
+            <span class="field-required" aria-hidden="true">*</span>
+          </label>
+          <div class="field-wrapper" id="password-wrapper">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              autocomplete="current-password"
+              aria-labelledby="password-label password-hint"
+              aria-describedby="password-error"
+              aria-invalid="false"
+              class="field-input"
+              placeholder="••••••••"
+              required
+              minlength="6"
+            />
+            <button
+              type="button"
+              id="toggle-password"
+              class="toggle-password"
+              aria-label="Показать пароль"
+              aria-controls="password"
+              aria-pressed="false"
+            >
+              <svg class="toggle-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" />
+              </svg>
+              <span class="visually-hidden">Показать пароль</span>
+            </button>
+          </div>
+          <p id="password-error" class="field-error" role="alert" aria-live="assertive"></p>
+        </div>
+
+        <div class="remember-block">
+          <input type="checkbox" id="remember" name="remember" class="remember-checkbox" aria-label="Сохранить сессию" />
+          <label for="remember" class="remember-label">Keep me logged in</label>
+        </div>
+
+        <div class="forgot-block">
+          <a href="#" class="forgot-link" id="forgot-link">Forgot password?</a>
+        </div>
+
+        <div class="submit-block">
+          <button type="submit" id="submit-btn" class="submit-btn" disabled>
+            <span class="btn-text">Sign in</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div id="form-message" class="form-message" role="alert" aria-live="polite"></div>
+      </form>
+
+      <p class="join-block">
+        New to LinkedIn? <a href="#" class="join-link" id="join-link">Join now</a>
+      </p>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copyright">© 2026 Authorization Form</p>
+      <nav class="footer-nav">
+        <a href="#" class="footer-link">User Agreement</a>
+        <a href="#" class="footer-link">Privacy Policy</a>
+        <a href="#" class="footer-link">Cookie Policy</a>
+      </nav>
+      <div class="footer-lang" aria-label="Выбор языка">
+        <button class="lang-btn" aria-expanded="false">English</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
