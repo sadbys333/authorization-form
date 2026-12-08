@@ -93,4 +93,14 @@ authorization-form/
 3. Сдача проекта — демонстрация на созвоне / лично (скриншота недостаточно, см. ТЗ).
 
 ## Статус
-🟡 **План на утверждении.** Код этапов ещё не написан — начнём реализацию после подтверждения плана.
+✅ **Этап 1 (`native/`) завершён.** Реализовано на чистом HTML/CSS/JS без сборщиков и библиотек, в точном соответствии с референсом LinkedIn:
+- шапка только с интерактивным логотипом (посох-валидация при 5 кликах);
+- карточка Sign in по центру, соцкнопки Continue with Google / Sign in with Apple, разделитель or;
+- поля Email or phone и Password с внутренней синей кнопкой Show;
+- кастомный синий чекбокс Keep me logged in, ссылка Forgot password?;
+- большая синяя овала Sign in (#0A66C2) на всю ширину, блок New to LinkedIn? Join now;
+- футер в одну строку: логотип © 2025, User Agreement, Privacy Policy, Community Guidelines, Cookie Policy, Copyright Policy, Send Feedback, Language v;
+- transition, @keyframes (spin, shake), адаптив 768px/480px, полная доступность (aria-*, label, фокус с клавиатуры);
+- валидация, проверка пары admin@test.com / 123456, сохранение сессии (localStorage/sessionStorage), конфетти при успешном входе.
+
+⏳ **Этапы 2 и 3 (`with-infrastructure/`, `framework/`) ожидают реализации.**
