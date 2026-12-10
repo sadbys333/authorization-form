@@ -10,13 +10,6 @@ const STORAGE_LOGIN_KEY: string = "auth_login";
 const STORAGE_REMEMBER_KEY: string = "auth_remember";
 
 /* --- Интерфейсы состояния формы --- */
-interface FormState {
-  loginValid: boolean;
-  passwordValid: boolean;
-  loginError: string | null;
-  passwordError: string | null;
-}
-
 interface StorageData {
   login: string | null;
   remember: boolean | null;
@@ -336,10 +329,8 @@ function runConfetti(): void {
   const ctx: CanvasRenderingContext2D = canvas.getContext("2d")!;
   const particles: Particle[] = [];
   const colors: string[] = ["#0a66c2", "#ffffff", "#ffd700", "#2e8540", "#d43838"];
-  const colorCount: number = colors.length;
-  const particleCount: number = 120;
-  let safeIndex: number = 0;
-
+    const particleCount: number = 120;
+  
   interface Particle {
     x: number;
     y: number;
