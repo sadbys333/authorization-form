@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign in | LinkedIn</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Toast-контейнер для всплывающих уведомлений -->
+  <div id="toast-container" class="toast-container" role="status" aria-live="polite"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo" id="logo" aria-label="LinkedIn" title="LinkedIn">
+        <span class="logo-word">Linked</span>
+        <svg class="logo-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect width="24" height="24" rx="4" fill="#0A66C2" />
+          <text x="12" y="16" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Arial,sans-serif">in</text>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="login-card">
+      <h1 class="card-title">Sign in</h1>
+      <p class="card-subtitle">Stay updated on your professional world</p>
+
+      <form id="login-form" novalidate>
+        <button type="button" class="social-btn social-btn--google" id="btn-google">
+          <img src="https://www.google.com/favicon.ico" alt="" class="social-icon" aria-hidden="true" />
+          <span class="social-text">Continue with Google</span>
+        </button>
+        <button type="button" class="social-btn social-btn--apple" id="btn-apple">
+          <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="#000" d="M12 2C6.48 2 2 6.48 2 12c0 1.26.24 2.47.69 3.56C2.74 16.36 2 17.77 2 19c0 2.21 1.79 4 4 4h1c2.21 0 4-1.79 4-4 0-1.23-.74-2.64-1.69-3.44C13.76 14.47 14 13.26 14 12c0-5.52-4.48-10-10-10z" />
+          </svg>
+          <span class="social-text">Sign in with Apple</span>
+        </button>
+
+        <div class="or-divider" aria-hidden="true">
+          <span class="or-line"></span>
+          <span class="or-text">or</span>
+          <span class="or-line"></span>
+        </div>
+
+        <div class="field-group">
+          <label for="login" class="field-label">Email or phone</label>
+          <div class="field-wrapper">
+            <input type="text" id="login" name="login" autocomplete="username" inputmode="email" placeholder="Email or phone" class="field-input" required />
+          </div>
+          <p id="login-error" class="field-error" role="alert" aria-live="assertive"></p>
+        </div>
+
+        <div class="field-group">
+          <label for="password" class="field-label">Password</label>
+          <div class="field-wrapper position-relative">
+            <input type="password" id="password" name="password" autocomplete="current-password" placeholder="Password" class="field-input" required minlength="6" />
+            <button type="button" id="toggle-password" class="toggle-password" aria-label="Show password" aria-controls="password" aria-pressed="false">Show</button>
+          </div>
+          <p id="password-hint" class="password-hint" aria-live="polite"></p>
+          <p id="password-error" class="field-error" role="alert" aria-live="assertive" hidden></p>
+        </div>
+
+        <div class="remember-block">
+          <input type="checkbox" id="remember" name="remember" class="remember-checkbox" />
+          <label for="remember" class="remember-label">Keep me logged in</label>
+        </div>
+
+        <a href="#" class="forgot-link" id="forgot-link">Forgot password?</a>
+
+        <button type="submit" id="submit-btn" class="submit-btn">
+          <span class="btn-text">Sign in</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+
+        <div id="form-message" class="form-message" role="alert" aria-live="polite"></div>
+      </form>
+
+      <p class="join-block">
+        New to LinkedIn? <a href="#" class="join-link" id="join-link">Join now</a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <svg class="footer-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect width="24" height="24" rx="4" fill="#0A66C2" />
+          <text x="12" y="16" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Arial,sans-serif">in</text>
+        </svg>
+        <span class="footer-copyright">© 2025 LinkedIn</span>
+      </div>
+      <nav class="footer-nav">
+        <a href="#" class="footer-link">User Agreement</a>
+        <a href="#" class="footer-link">Privacy Policy</a>
+        <a href="#" class="footer-link">Community Guidelines</a>
+        <a href="#" class="footer-link">Cookie Policy</a>
+        <a href="#" class="footer-link">Copyright Policy</a>
+        <a href="#" class="footer-link">Send Feedback</a>
+      </nav>
+      <div class="footer-lang">
+        <select class="lang-select" aria-label="Language">
+          <option>English</option>
+          <option>Русский</option>
+        </select>
+      </div>
+    </div>
+  </footer>
+
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+  <script src="script.js" defer></script>
+</body>
+</html>
