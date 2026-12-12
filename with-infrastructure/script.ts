@@ -41,7 +41,7 @@ function validateLogin(value: string): string | null {
     return null;
   }
   const emailRegex: RegExp = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  const phoneRegex: RegExp = /^\+?\d[\d\s\-()]{8,14}\d$/;
+  const phoneRegex: RegExp = /^\+?\d[\d\s\-()]{8,18}\d$/;
   if (!emailRegex.test(trimmed) && !phoneRegex.test(trimmed)) {
     return "Введите корректный email (с @ и доменом) или номер телефона";
   }

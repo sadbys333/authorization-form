@@ -14,7 +14,9 @@
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
     "resolveJsonModule": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "jsx": "react-jsx",
+    "jsxImportSource": "react"
   },
   "include": ["*.ts", "src/**/*", "vite.config.ts", "vitest.config.ts", "eslint.config.js"],
   "exclude": ["node_modules", "dist", "*.test.ts"]
